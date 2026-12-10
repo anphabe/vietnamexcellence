@@ -1,0 +1,557 @@
+/* Responsive / mobile-first fixes — loaded after mbr-additional.css on every page.
+   Kept outside Mobirise's generated CSS so a Mobirise re-publish does not overwrite it. */
+
+/* 1. Header: logo should not grow when the navbar turns "short" on scroll (mobile/tablet) */
+@media (max-width: 778px) {
+  .menu2 .navbar.navbar-short .navbar-logo img,
+  .menu2 .navbar .navbar-logo img {
+    height: 1.5rem !important;
+  }
+}
+
+/* 2. Hamburger: enlarge the tap area to ~48x44px without moving the icon */
+.menu2 button.navbar-toggler {
+  position: relative;
+}
+.menu2 button.navbar-toggler::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  bottom: -12px;
+  left: -9px;
+  right: -9px;
+}
+
+/* 3. Mobile menu items: taller rows so they are easy to tap */
+@media (max-width: 991px) {
+  .menu2 .navbar.navbar-expand-lg .navbar-nav .nav-link {
+    padding: 11px 0 !important;
+  }
+}
+
+/* 3b. Menu text: readable on phones, compact on laptops so it stays on ONE line
+       (at 992–1199px it used to wrap and make the header 155px tall) */
+@media (max-width: 991px) {
+  .menu2 .navbar.navbar-expand-lg .navbar-nav .nav-link {
+    font-size: 14px !important;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .menu2 .navbar .dropdown-menu .dropdown-item {
+    font-size: 14px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+}
+@media (min-width: 992px) {
+  .menu2 .navbar.navbar-expand-lg .navbar-nav .nav-link {
+    font-size: 13px !important;
+    font-weight: 600;
+    letter-spacing: .01em;
+  }
+  .menu2 .navbar .dropdown-menu .dropdown-item {
+    font-size: 13px !important;
+  }
+}
+@media (min-width: 992px) {
+  /* EN pages used a 48px-tall logo that pushed the menu onto a second line */
+  .menu2 .navbar .navbar-logo img {
+    height: 2.2rem !important;
+  }
+  /* keep logo + menu + button on a single row */
+  .menu2 .navbar > .container-fluid,
+  .menu2 ul.navbar-nav {
+    flex-wrap: nowrap !important;
+  }
+  .menu2 .navbar-collapse {
+    min-width: 0;
+  }
+  .menu2 .navbar-brand {
+    flex-shrink: 0;
+  }
+  .menu2 .navbar.navbar-expand-lg .navbar-nav .nav-link {
+    white-space: nowrap;
+  }
+}
+@media (min-width: 1200px) {
+  .menu2 .navbar.navbar-expand-lg .navbar-nav .nav-link {
+    margin-left: 3px !important;
+    margin-right: 3px !important;
+  }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .menu2 .navbar.navbar-expand-lg .navbar-nav .nav-link {
+    font-size: 12px !important;
+    letter-spacing: 0;
+    margin-left: 2px !important;
+    margin-right: 2px !important;
+    padding-left: 3px !important;
+    padding-right: 3px !important;
+  }
+  .menu2 .navbar .navbar-logo img {
+    height: 1.7rem !important;
+  }
+  .menu2 .navbar-buttons {
+    min-width: 0 !important;
+  }
+  .menu2 .navbar-buttons .btn {
+    margin: 6px 0 6px 6px !important;
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* 3c. "Vinh danh" dropdown: separators between the years in gold, matching the site tone */
+.menu2 .navbar .dropdown-menu .dropdown-item {
+  border-bottom-color: rgba(237, 157, 17, .55) !important;
+}
+
+/* 3d. Inner-page banners were hidden under the fixed header: start them below it.
+       Header height is pinned so the offset always matches: 41px (≤778px), 72px (≥779px). */
+.menu2 + section.header1,
+.menu2 + section.info1 {
+  margin-top: 41px;
+}
+@media (min-width: 779px) {
+  .menu2 .navbar {
+    min-height: 72px;
+  }
+  .menu2 + section.header1,
+  .menu2 + section.info1 {
+    margin-top: 72px;
+  }
+}
+@media (min-width: 992px) {
+  .menu2 .navbar:not(.navbar-short) {
+    height: 72px;
+  }
+}
+
+/* 4. Home hero: smaller text on phones, placed above the trophy, readable over the image */
+@media (max-width: 767px) {
+  .header1.mbr-fullscreen {
+    align-items: flex-start;
+    padding-top: 48px;
+  }
+  .header1 ul.mbr-text {
+    padding-left: 1.75rem;
+  }
+  .header1 ul.mbr-text > li {
+    font-size: 1.6rem !important;
+    line-height: 1.35 !important;
+    margin-bottom: .35rem;
+    text-shadow: 0 1px 8px rgba(5, 15, 40, .75);
+  }
+  .header1 ul.mbr-text > li span {
+    margin-left: -1.75rem;
+    margin-right: .6rem;
+    font-size: 16px;
+  }
+  .header1 .mbr-section-btn a.btn {
+    font-size: 1.2rem !important;
+  }
+}
+@media (max-width: 359px) {
+  .header1 ul.mbr-text > li {
+    font-size: 1.35rem !important;
+  }
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  .header1 ul.mbr-text > li {
+    font-size: 2rem !important;
+    text-shadow: 0 1px 8px rgba(5, 15, 40, .75);
+  }
+}
+
+/* 5. "Kết nối với Anphabe" social icons: solid backing so they don't vanish into the sparkly photo */
+.countdown3 .icons-menu .soc-item .mbr-iconfont {
+  background-color: rgba(8, 24, 52, .85);
+}
+.countdown3 .icons-menu .soc-item .mbr-iconfont:hover {
+  background-color: #ed9d11;
+}
+
+/* 6. Story cards: button row used negative side margins and stuck out of the viewport */
+.item-footer.mbr-section-btn {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* 8. Type scale, mobile-first and fluid (phone → desktop).
+      Body text (.display-7) stays 16px everywhere.
+      display-1  32 → 56px   page / article titles
+      display-2  28 → 44px
+      display-5  22 → 30px   section headlines
+      card title 18 → 22px   quotes 18 → 22px   contact lines 17 → 20px   big buttons 16 → 18px */
+.display-1 {
+  font-size: clamp(2rem, 1.35rem + 2.75vw, 3.5rem) !important;
+  line-height: 1.15 !important;
+}
+.display-2 {
+  font-size: clamp(1.75rem, 1.3rem + 1.9vw, 2.75rem) !important;
+  line-height: 1.2 !important;
+}
+.display-5 {
+  font-size: clamp(1.375rem, 1.17rem + .9vw, 1.875rem) !important;
+  line-height: 1.3 !important;
+}
+.display-7 {
+  line-height: 1.6;
+}
+.title-style {
+  font-size: clamp(1.125rem, 1.03rem + .4vw, 1.375rem) !important;
+  line-height: 1.35 !important;
+}
+.testimonails3 .testimonial-style {
+  font-size: clamp(1.125rem, 1.03rem + .4vw, 1.375rem) !important;
+  line-height: 1.5 !important;
+}
+.contacts2 .display-5,
+.contacts2 .display-5 a,
+.info3 .display-5 a {
+  font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem) !important;
+  line-height: 1.5 !important;
+}
+.contacts2 .mbr-section-title.display-5 {
+  font-size: clamp(1.375rem, 1.17rem + .9vw, 1.875rem) !important;
+}
+section:not(.menu2) .mbr-section-btn .btn.display-4,
+section:not(.menu2) .mbr-section-btn .btn.display-7,
+.form7 button.btn {
+  font-size: clamp(1rem, .95rem + .2vw, 1.125rem) !important;
+}
+
+/* 9. "Câu chuyện điển hình": one headline style for every year (2025, 2023, 2021, Kinh nghiệm thực tiễn).
+      Section titles were light grey (#bbb) and card links gold-on-white — both hard to read. */
+.cid-uOgBxLePgs .mbr-section-title,
+.cid-ugdPeh8J3m .mbr-section-title,
+.cid-sNFmveVG80 .mbr-section-title,
+.cid-sNFogp9HdX .mbr-section-title {
+  color: #0c2242 !important;
+  font-weight: 700;
+}
+.cid-uOgBxLePgs .item-title,
+.cid-ugdPeh8J3m .item-title,
+.cid-sNFmveVG80 .item-title,
+.cid-sNFogp9HdX .item-title,
+.cid-uOgBxLePgs .item-title a,
+.cid-ugdPeh8J3m .item-title a,
+.cid-sNFmveVG80 .item-title a,
+.cid-sNFogp9HdX .item-title a {
+  font-size: clamp(1.125rem, 1.07rem + .25vw, 1.25rem) !important;
+  line-height: 1.35 !important;
+  font-weight: 700 !important;
+  color: #0c2242 !important;
+  text-decoration: none;
+}
+.cid-uOgBxLePgs .item-title a:hover,
+.cid-ugdPeh8J3m .item-title a:hover,
+.cid-sNFmveVG80 .item-title a:hover,
+.cid-sNFogp9HdX .item-title a:hover {
+  color: #9a6200 !important;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+/* the theme also draws a hover underline with a background gradient — drop it so only one line shows */
+.cid-uOgBxLePgs .item-title a,
+.cid-ugdPeh8J3m .item-title a,
+.cid-sNFmveVG80 .item-title a,
+.cid-sNFogp9HdX .item-title a,
+.cid-uOgBxLePgs .item-title a:hover,
+.cid-ugdPeh8J3m .item-title a:hover,
+.cid-sNFmveVG80 .item-title a:hover,
+.cid-sNFogp9HdX .item-title a:hover {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+.cid-uOgBxLePgs .item-title strong,
+.cid-ugdPeh8J3m .item-title strong,
+.cid-sNFmveVG80 .item-title strong,
+.cid-sNFogp9HdX .item-title strong {
+  font-weight: 700;
+}
+
+/* 10. Header CTA ("Liên hệ" / "Contact us" / "Join the summit"): slimmer pill instead of a chunky 48px button */
+.menu2 .navbar-buttons .btn {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em;
+  line-height: 1.2 !important;
+  min-height: 0 !important;
+  padding: 9px 22px !important;
+  margin: 0 0 0 12px !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+@media (max-width: 991px) {
+  .menu2 .navbar-buttons {
+    margin: 6px 0 4px;
+  }
+  .menu2 .navbar-buttons .btn {
+    font-size: 14px !important;
+    padding: 10px 28px !important;
+    margin: 0 !important;
+  }
+}
+
+/* 11. Last logo row (Đơn vị tổ chức / Đối tác / Nhà tài trợ) before the contact footer:
+       same breathing room on every page (it ranged from 0px to 192px). */
+.clients1:has(+ .countdown3) {
+  padding-bottom: clamp(48px, 2.5vw + 40px, 80px) !important;
+}
+.clients1:has(+ .countdown3) .row {
+  margin-bottom: 0 !important;
+  row-gap: 24px;
+}
+.clients1:has(+ .countdown3) .card {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* 12. Logo-block headings (Đơn vị tổ chức / Đối tác chiến lược / Đối tác tài trợ / Organizer / Sponsors):
+       smaller label style so they don't compete with the page's main section headlines */
+.content4:has(+ .clients1) .mbr-section-title,
+.content4:has(+ .clients1) .mbr-section-title strong {
+  font-size: clamp(1rem, .93rem + .3vw, 1.1875rem) !important;
+  line-height: 1.4 !important;
+  letter-spacing: .06em;
+  font-weight: 700;
+}
+
+/* 13. "Câu chuyện điển hình": identical card + section rhythm for 2025, 2023, 2021 and Kinh nghiệm thực tiễn.
+       2025/2023 cards had a grey box with 32px inner padding; 2021/KN had none — now all are flush with the photo. */
+.cid-uOgBxLePgs .item-wrapper,
+.cid-ugdPeh8J3m .item-wrapper,
+.cid-sNFmveVG80 .item-wrapper,
+.cid-sNFogp9HdX .item-wrapper {
+  background: transparent !important;
+}
+.cid-uOgBxLePgs .item-content,
+.cid-ugdPeh8J3m .item-content,
+.cid-sNFmveVG80 .item-content,
+.cid-sNFogp9HdX .item-content {
+  padding: 16px 0 0 !important;
+}
+.cid-uOgBxLePgs .item-content .mbr-text,
+.cid-ugdPeh8J3m .item-content .mbr-text,
+.cid-sNFmveVG80 .item-content .mbr-text,
+.cid-sNFogp9HdX .item-content .mbr-text {
+  margin: 8px 0 0 !important;
+}
+.cid-uOgBxLePgs .item,
+.cid-ugdPeh8J3m .item,
+.cid-sNFmveVG80 .item,
+.cid-sNFogp9HdX .item {
+  margin-bottom: 32px !important;
+}
+/* section spacing: same gap above every year headline, and a short gap under the fixed header */
+.cid-uOgBxLePgs,
+.cid-ugdPeh8J3m,
+.cid-sNFmveVG80,
+.cid-sNFogp9HdX {
+  padding-top: 40px !important;
+  padding-bottom: 8px !important;
+}
+.menu2 + .cid-uOgBxLePgs {
+  padding-top: calc(41px + 28px) !important;
+}
+.cid-uOgBxLePgs .mbr-section-head,
+.cid-ugdPeh8J3m .mbr-section-head,
+.cid-sNFmveVG80 .mbr-section-head,
+.cid-sNFogp9HdX .mbr-section-head {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.cid-uOgBxLePgs .row,
+.cid-ugdPeh8J3m .row,
+.cid-sNFmveVG80 .row,
+.cid-sNFogp9HdX .row {
+  margin-top: 24px !important;
+}
+.cid-uOgBxLePgs .item-footer,
+.cid-ugdPeh8J3m .item-footer {
+  margin-top: 0 !important;
+}
+/* 2021 ends with cards (32px card margin) instead of a button — trim so the gap above "Kinh nghiệm" matches the others */
+.cid-sNFmveVG80 .row {
+  margin-bottom: -22px !important;
+}
+@media (min-width: 779px) {
+  .menu2 + .cid-uOgBxLePgs {
+    padding-top: calc(72px + 32px) !important;
+  }
+}
+@media (min-width: 992px) {
+  .cid-uOgBxLePgs,
+  .cid-ugdPeh8J3m,
+  .cid-sNFmveVG80,
+  .cid-sNFogp9HdX {
+    padding-top: 56px !important;
+  }
+  .menu2 + .cid-uOgBxLePgs {
+    padding-top: calc(72px + 40px) !important;
+  }
+  .cid-uOgBxLePgs .item-content,
+  .cid-ugdPeh8J3m .item-content,
+  .cid-sNFmveVG80 .item-content,
+  .cid-sNFogp9HdX .item-content {
+    padding-top: 20px !important;
+  }
+}
+
+/* 14. In-page "Liên hệ để được tư vấn" blocks: centre phone + email under the centred title.
+       (The footer contact strip — .countdown3 — keeps its left/right layout.) */
+.contacts2 .mbr-section-head,
+.contacts2 .mbr-section-title,
+.contacts2 .card-wrapper,
+.contacts2 .text-wrapper {
+  text-align: center !important;
+}
+.contacts2 .card-wrapper,
+.contacts2 .text-wrapper {
+  justify-content: center !important;
+  align-items: center;
+}
+.contacts2 .card {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 15. Home cover (VN + EN): simple elegant loop honouring the two trophies
+       (assets/custom/hero-fx.js). The script splits the still key visual into two
+       layers — background (kv-plate.jpg) and trophies (kv-trophies.webp) — so a soft
+       breathing light can sit behind each trophy (.vnex-halo); star glints flash on
+       the trophies in front (.vnex-fx). Without the script the key visual shows as is. */
+:is(.cid-vmjnktGoQX, .cid-vmFIDGv9LO) {
+  overflow: hidden;
+}
+:is(.cid-vmjnktGoQX, .cid-vmFIDGv9LO).vnex-layers {
+  background-image: url("../images/kv-plate.jpg") !important;
+}
+:is(.cid-vmjnktGoQX, .cid-vmFIDGv9LO).vnex-layers::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: url("../images/kv-trophies.webp") 50% 50% / cover no-repeat;
+}
+:is(.cid-vmjnktGoQX, .cid-vmFIDGv9LO) > .vnex-halo,
+:is(.cid-vmjnktGoQX, .cid-vmFIDGv9LO) > .vnex-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+:is(.cid-vmjnktGoQX, .cid-vmFIDGv9LO) > .vnex-halo {
+  z-index: 0;
+}
+:is(.cid-vmjnktGoQX, .cid-vmFIDGv9LO) > .vnex-fx {
+  z-index: 3;
+}
+:is(.cid-vmjnktGoQX, .cid-vmFIDGv9LO) > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* 16. Light-grey sections (Mobirise #fafafa) were almost white and blended into the white
+       blocks around them: a deeper cool grey-blue (tied to the navy brand) so each block
+       reads as its own band. Home "Quy trình chứng nhận" (VN/EN), "Về Vietnam Excellence"
+       (VN/EN) and one 2023 story page. */
+section:is(.cid-tmEOjbBWis, .cid-tmFew0qIPZ, .cid-sL8F4LUW0A, .cid-ucVM1rS4Wj) {
+  background-color: #eaeef5;
+}
+section:is(.cid-tmEOjbBWis, .cid-tmFew0qIPZ, .cid-sL8F4LUW0A, .cid-ucVM1rS4Wj) .item-wrapper {
+  background-color: transparent;   /* inner panel takes the section tone, no white box */
+}
+
+/* 17. Advisory board 2027: group-photo cover shown whole + portrait grid */
+section.header1:is(.cid-vmzMMt3DvH, .cid-vmFPbm04BS) {
+  background-image: url("../images/boa-2027-cover.jpg") !important;
+  background-size: cover;
+  background-position: center;
+  min-height: 0 !important;
+  aspect-ratio: 2364 / 1080;
+  padding: 0;
+}
+.vnex-boa {
+  padding: 3rem 0 5rem;
+  background: #ffffff;
+}
+.vnex-boa .boa-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5rem 1.5rem;
+}
+.vnex-boa .boa-card {
+  flex: 0 1 calc((100% - 4.5rem) / 4);
+  text-align: center;
+  font-family: 'Mulish', sans-serif;
+}
+.vnex-boa .boa-card .boa-name,
+.vnex-boa .boa-card .boa-title {
+  font-family: 'Mulish', sans-serif;
+}
+.vnex-boa .boa-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(6, 18, 70, .18);
+}
+.vnex-boa .boa-name {
+  margin: 1.1rem 0 .4rem;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  font-weight: 400;
+  color: #0c1b4d;
+}
+.vnex-boa .boa-title {
+  margin: 0;
+  font-size: .92rem;
+  line-height: 1.5;
+  color: #a86a05;
+}
+@media (max-width: 991px) {
+  .vnex-boa .boa-card { flex-basis: calc((100% - 3rem) / 3); }
+}
+@media (max-width: 767px) {
+  .vnex-boa { padding: 2rem 0 3.5rem; }
+  .vnex-boa .boa-grid { gap: 2rem 1rem; }
+  .vnex-boa .boa-card { flex-basis: calc((100% - 1rem) / 2); }
+  .vnex-boa .boa-name { font-size: 1rem; }
+  .vnex-boa .boa-title { font-size: .82rem; }
+}
+
+/* 18. Main menu: one look on VN and EN (EN theme had #ed9d11 links and a 70% see-through bar) */
+section.menu.menu2 .navbar,
+section.menu.menu2 .navbar.opened,
+section.menu.menu2 .navbar.navbar-short {
+  background: #0c2242 !important;
+}
+section.menu.menu2 .navbar .nav-link,
+section.menu.menu2 .navbar .nav-link:hover,
+section.menu.menu2 .navbar .dropdown-item {
+  color: #d79837 !important;
+}
+section.menu.menu2 .navbar .dropdown-item:hover,
+section.menu.menu2 .navbar .dropdown-item:focus {
+  background: #d79837 !important;
+  color: #ffffff !important;
+}
+section.menu.menu2 .navbar .btn-primary {
+  border-color: #d79837 !important;
+}
+
+/* 7. Tablet: 3-card rows that drop to 2 columns — centre the orphan card */
+@media (min-width: 768px) and (max-width: 991px) {
+  .gallery3 .row {
+    justify-content: center;
+  }
+}
