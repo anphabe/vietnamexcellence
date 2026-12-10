@@ -1,0 +1,207 @@
+/* Menu for the Câu chuyện điển hình / Best practice 2025 sub-site (VN + EN).
+   Copied from the main site's assets/custom/responsive-fix.css (sections 1-3c, 10, 18)
+   so the header looks the same everywhere. Loaded after mbr-additional.css. */
+
+/* 1. Header: logo should not grow when the navbar turns "short" on scroll (mobile/tablet) */
+@media (max-width: 778px) {
+  .menu2 .navbar.navbar-short .navbar-logo img,
+  .menu2 .navbar .navbar-logo img {
+    height: 1.5rem !important;
+  }
+}
+
+/* 2. Hamburger: enlarge the tap area to ~48x44px without moving the icon */
+.menu2 button.navbar-toggler {
+  position: relative;
+}
+.menu2 button.navbar-toggler::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  bottom: -12px;
+  left: -9px;
+  right: -9px;
+}
+
+/* 3. Mobile menu items: taller rows so they are easy to tap */
+@media (max-width: 991px) {
+  .menu2 .navbar.navbar-expand-lg .navbar-nav .nav-link {
+    padding: 11px 0 !important;
+  }
+}
+
+/* 3b. Menu text: readable on phones, compact on laptops so it stays on ONE line
+       (at 992–1199px it used to wrap and make the header 155px tall) */
+@media (max-width: 991px) {
+  .menu2 .navbar.navbar-expand-lg .navbar-nav .nav-link {
+    font-size: 14px !important;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .menu2 .navbar .dropdown-menu .dropdown-item {
+    font-size: 14px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+}
+@media (min-width: 992px) {
+  .menu2 .navbar.navbar-expand-lg .navbar-nav .nav-link {
+    font-size: 13px !important;
+    font-weight: 600;
+    letter-spacing: .01em;
+  }
+  .menu2 .navbar .dropdown-menu .dropdown-item {
+    font-size: 13px !important;
+  }
+}
+@media (min-width: 992px) {
+  /* EN pages used a 48px-tall logo that pushed the menu onto a second line */
+  .menu2 .navbar .navbar-logo img {
+    height: 2.2rem !important;
+  }
+  /* keep logo + menu + button on a single row */
+  .menu2 .navbar > .container-fluid,
+  .menu2 ul.navbar-nav {
+    flex-wrap: nowrap !important;
+  }
+  .menu2 .navbar-collapse {
+    min-width: 0;
+  }
+  .menu2 .navbar-brand {
+    flex-shrink: 0;
+  }
+  .menu2 .navbar.navbar-expand-lg .navbar-nav .nav-link {
+    white-space: nowrap;
+  }
+}
+@media (min-width: 1200px) {
+  .menu2 .navbar.navbar-expand-lg .navbar-nav .nav-link {
+    margin-left: 3px !important;
+    margin-right: 3px !important;
+  }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .menu2 .navbar.navbar-expand-lg .navbar-nav .nav-link {
+    font-size: 12px !important;
+    letter-spacing: 0;
+    margin-left: 2px !important;
+    margin-right: 2px !important;
+    padding-left: 3px !important;
+    padding-right: 3px !important;
+  }
+  .menu2 .navbar .navbar-logo img {
+    height: 1.7rem !important;
+  }
+  .menu2 .navbar-buttons {
+    min-width: 0 !important;
+  }
+  .menu2 .navbar-buttons .btn {
+    margin: 6px 0 6px 6px !important;
+    padding: 8px 14px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* 3c. "Vinh danh" dropdown: separators between the years in gold, matching the site tone */
+.menu2 .navbar .dropdown-menu .dropdown-item {
+  border-bottom-color: rgba(237, 157, 17, .55) !important;
+}
+
+
+/* 3d. Same header height as the main site */
+@media (min-width: 779px) {
+  .menu2 .navbar {
+    min-height: 72px;
+  }
+}
+@media (min-width: 992px) {
+  .menu2 .navbar:not(.navbar-short) {
+    height: 72px;
+  }
+}
+
+/* 10. Header CTA ("Liên hệ" / "Contact us" / "Join the summit"): slimmer pill instead of a chunky 48px button */
+.menu2 .navbar-buttons .btn {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  letter-spacing: .04em;
+  line-height: 1.2 !important;
+  min-height: 0 !important;
+  padding: 9px 22px !important;
+  margin: 0 0 0 12px !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+@media (max-width: 991px) {
+  .menu2 .navbar-buttons {
+    margin: 6px 0 4px;
+  }
+  .menu2 .navbar-buttons .btn {
+    font-size: 14px !important;
+    padding: 10px 28px !important;
+    margin: 0 !important;
+  }
+}
+
+
+/* 18. Main menu: one look on VN and EN (EN theme had #ed9d11 links and a 70% see-through bar) */
+section.menu.menu2 .navbar,
+section.menu.menu2 .navbar.opened,
+section.menu.menu2 .navbar.navbar-short {
+  background: #0c2242 !important;
+}
+section.menu.menu2 .navbar .nav-link,
+section.menu.menu2 .navbar .nav-link:hover,
+section.menu.menu2 .navbar .dropdown-item {
+  color: #d79837 !important;
+}
+section.menu.menu2 .navbar .dropdown-item:hover,
+section.menu.menu2 .navbar .dropdown-item:focus {
+  background: #d79837 !important;
+  color: #ffffff !important;
+}
+section.menu.menu2 .navbar .btn-primary {
+  border-color: #d79837 !important;
+}
+
+
+/* Story cards: slim "Xem thêm / Read more" link-button with a clean chevron (replaces the chunky 50px pill + typed ">") */
+.mbr-section-btn.item-footer .btn.item-btn {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  letter-spacing: .02em;
+  min-height: 0 !important;
+  padding: 8px 18px 8px 20px !important;
+  margin: 0 !important;
+  border: 1.5px solid #d79837 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: #a86a05 !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  transition: background-color .2s ease, color .2s ease;
+}
+.mbr-section-btn.item-footer .btn.item-btn::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform .2s ease;
+}
+.mbr-section-btn.item-footer .btn.item-btn:hover,
+.mbr-section-btn.item-footer .btn.item-btn:focus-visible {
+  background: #d79837 !important;
+  color: #ffffff !important;
+}
+.mbr-section-btn.item-footer .btn.item-btn:hover::after {
+  transform: translateX(3px) rotate(45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mbr-section-btn.item-footer .btn.item-btn,
+  .mbr-section-btn.item-footer .btn.item-btn::after { transition: none; }
+}
